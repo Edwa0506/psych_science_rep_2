@@ -1,0 +1,104 @@
+Completed MSI results review
+Original run: output/computational_reproducibility/msi_20261115T223835Z_478357
+Corrected run: output/computational_reproducibility_harper_errors_fixed/msi_20261116T010151Z_670729
+All 12 datasets pass the complete 100 x 100 x 10 simulation-grid checks.
+The no-selection and nonheritable MSI CSVs are byte-for-byte identical across versions.
+Both coding fixes were applied together; their individual effects are not separated.
+Late-generation estimates average generations 50-100 within each repetition first.
+Intervals are pointwise 95% Monte Carlo intervals across 100 repetitions, not empirical population intervals.
+Correction differences pair MSI runs by their starting seed within each preference setting.
+Correlations retain the original mated-agent selection, weighting and symmetrization.
+Original headline Pearson P-values are not reused as valid inference.
+PDF trajectory pages: no selection, selection, nonheritable preferences, lekking.
+Trajectory panel columns correspond to preference counts 1-10.
+
+Headline correlations between the two correlation measures:
+# A tibble: 4 × 7
+  model        corrected_msi deposited original_msi published_r
+  <chr>                <dbl>     <dbl>        <dbl>       <dbl>
+1 lekking              0.878     0.978        0.978       0.978
+2 no_selection         0.989     0.989        0.989       0.989
+3 nonheritable         0.818     0.816        0.818       0.816
+4 selection            0.969     0.975        0.975       0.975
+  original_minus_deposited corrected_minus_original
+                     <dbl>                    <dbl>
+1                0.0000907                 -0.100  
+2                0.0000135                  0      
+3                0.00144                    0      
+4                0.000195                  -0.00671
+
+Late-generation correlation ranges across preference counts:
+# A tibble: 24 × 5
+   source        model        outcome        minimum   maximum
+   <chr>         <chr>        <chr>            <dbl>     <dbl>
+ 1 corrected_msi lekking      individual_r  0.234     0.348   
+ 2 corrected_msi lekking      partner_r     0.161     0.331   
+ 3 corrected_msi no_selection individual_r  0.557     0.948   
+ 4 corrected_msi no_selection partner_r     0.482     0.947   
+ 5 corrected_msi nonheritable individual_r -0.000614  0.000474
+ 6 corrected_msi nonheritable partner_r    -0.00497  -0.000406
+ 7 corrected_msi selection    individual_r  0.391     0.654   
+ 8 corrected_msi selection    partner_r     0.351     0.651   
+ 9 deposited     lekking      individual_r  0.321     0.628   
+10 deposited     lekking      partner_r     0.256     0.626   
+11 deposited     no_selection individual_r  0.556     0.947   
+12 deposited     no_selection partner_r     0.481     0.946   
+13 deposited     nonheritable individual_r -0.00174   0.000335
+14 deposited     nonheritable partner_r    -0.00545  -0.00163 
+15 deposited     selection    individual_r  0.458     0.698   
+16 deposited     selection    partner_r     0.381     0.693   
+17 original_msi  lekking      individual_r  0.321     0.624   
+18 original_msi  lekking      partner_r     0.257     0.624   
+19 original_msi  no_selection individual_r  0.557     0.948   
+20 original_msi  no_selection partner_r     0.482     0.947   
+21 original_msi  nonheritable individual_r -0.000614  0.000474
+22 original_msi  nonheritable partner_r    -0.00497  -0.000406
+23 original_msi  selection    individual_r  0.459     0.697   
+24 original_msi  selection    partner_r     0.381     0.691   
+
+Largest absolute correction per model/outcome (selected descriptively):
+# A tibble: 20 × 10
+   model        num_prefs outcome           original  corrected    mcse
+   <chr>            <dbl> <chr>                <dbl>      <dbl>   <dbl>
+ 1 lekking              1 individual_r      0.624      0.348    0.00799
+ 2 lekking             10 mean_preference  46.2       48.6      0.110  
+ 3 lekking              1 mean_trait       51.2       56.8      0.0598 
+ 4 lekking              1 partner_r         0.624      0.331    0.00783
+ 5 lekking              2 population      400.       313.       1.09   
+ 6 no_selection         1 individual_r      0.948      0.948    0      
+ 7 no_selection         1 mean_preference  40.0       40.0      0      
+ 8 no_selection         1 mean_trait       40.0       40.0      0      
+ 9 no_selection         1 partner_r         0.947      0.947    0      
+10 no_selection         1 population      297.       297.       0      
+11 nonheritable         1 individual_r      0.000474   0.000474 0      
+12 nonheritable         1 mean_preference  40.0       40.0      0      
+13 nonheritable         1 mean_trait       40.0       40.0      0      
+14 nonheritable         1 partner_r        -0.000406  -0.000406 0      
+15 nonheritable         1 population      293.       293.       0      
+16 selection            2 individual_r      0.650      0.553    0.00157
+17 selection           10 mean_preference  52.7       45.0      0.404  
+18 selection            2 mean_trait       55.4       56.9      0.0329 
+19 selection            2 partner_r         0.639      0.545    0.00159
+20 selection            7 population      321.       294.       0.683  
+   difference repetitions    lower    upper
+        <dbl>       <int>    <dbl>    <dbl>
+ 1    -0.275          100  -0.291   -0.260 
+ 2     2.41           100   2.19     2.63  
+ 3     5.56           100   5.44     5.68  
+ 4    -0.293          100  -0.308   -0.277 
+ 5   -87.1            100 -89.3    -85.0   
+ 6     0              100   0        0     
+ 7     0              100   0        0     
+ 8     0              100   0        0     
+ 9     0              100   0        0     
+10     0              100   0        0     
+11     0              100   0        0     
+12     0              100   0        0     
+13     0              100   0        0     
+14     0              100   0        0     
+15     0              100   0        0     
+16    -0.0978         100  -0.101   -0.0947
+17    -7.66           100  -8.46    -6.85  
+18     1.51           100   1.44     1.57  
+19    -0.0937         100  -0.0968  -0.0905
+20   -27.1            100 -28.4    -25.7   

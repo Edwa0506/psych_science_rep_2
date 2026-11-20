@@ -1,0 +1,13 @@
+source,model,minimum,maximum,mean
+corrected_msi,lekking,161,459,313.6088199999999
+corrected_msi,no_selection,240,357,294.8040999999995
+corrected_msi,nonheritable,240,357,294.21695
+corrected_msi,selection,177,422,294.54020000000037
+deposited,lekking,267,514,397.36762
+deposited,no_selection,240,357,294.85728000000034
+deposited,nonheritable,240,357,294.19590999999974
+deposited,selection,212,486,318.89072000000203
+original_msi,lekking,263,517,397.28239
+original_msi,no_selection,240,357,294.8040999999995
+original_msi,nonheritable,240,357,294.21695
+original_msi,selection,228,461,318.75150000000133

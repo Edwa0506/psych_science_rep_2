@@ -1,0 +1,150 @@
+Currently Loaded Modulefiles:
+ 1) zlib/1.2.13_gcc9.2.0 <aL>                 14) R/4.4.0-openblas-rocky8  
+ 2) bzip2/1.0.8-gnu11.3.0_PIC <aL>            
+ 3) gmp/6.2.1_gcc11.3.0 <aL>                  
+ 4) mpfr/4.1.0_gcc11.3.0 <aL>                 
+ 5) mpc/1.2.1_gcc11.3.0 <aL>                  
+ 6) isl/0.24_gcc11.3.0 <aL>                   
+ 7) gcc/11.3.0 <aL>                           
+ 8) pcre2/10.34_gcc11.3.0 <aL>                
+ 9) xz-utils/5.2.3_gcc7.2.0 <aL>              
+10) curl/7.88.1_gcc11.3.0 <aL>                
+11) libtiff/4.6.0-rocky8 <aL>                 
+12) libgit/1.1.0 <aL>                         
+13) openblas/0.3.27_gcc11.3.0_multiarch <aL>  
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+here() starts at /projects/standard/leej5/edwa0506/psych_science_rep_2
+here() starts at /projects/standard/leej5/edwa0506/psych_science_rep_2
+`summarise()` has regrouped the output.
+ℹ Summaries were computed grouped by gen and num_prefs.
+ℹ Output is grouped by gen.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(gen, num_prefs))` for per-operation grouping
+  (`?dplyr::dplyr_by`) instead.
+`summarise()` has regrouped the output.
+ℹ Summaries were computed grouped by gen and num_prefs.
+ℹ Output is grouped by gen.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(gen, num_prefs))` for per-operation grouping
+  (`?dplyr::dplyr_by`) instead.
+`summarise()` has regrouped the output.
+ℹ Summaries were computed grouped by gen and num_prefs.
+ℹ Output is grouped by gen.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(gen, num_prefs))` for per-operation grouping
+  (`?dplyr::dplyr_by`) instead.
+`summarise()` has regrouped the output.
+ℹ Summaries were computed grouped by gen and num_prefs.
+ℹ Output is grouped by gen.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(gen, num_prefs))` for per-operation grouping
+  (`?dplyr::dplyr_by`) instead.
+There were 48 warnings (use warnings() to see them)
+null device 
+          1 
+[1] "no selection model (main results)"
+
+	Pearson's product-moment correlation
+
+data:  combined_data$genetic_tp_mean_corr and combined_data$assort_mean_corr
+t = 2114.6, df = 99998, p-value < 2.2e-16
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.9888665 0.9891376
+sample estimates:
+      cor 
+0.9890029 
+
+[1] "selection model (main results)"
+
+	Pearson's product-moment correlation
+
+data:  combined_data$genetic_tp_mean_corr and combined_data$assort_mean_corr
+t = 1230.2, df = 99998, p-value < 2.2e-16
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.9681270 0.9688953
+sample estimates:
+      cor 
+0.9685135 
+
+[1] "no heritability model (main results & supp results)"
+
+	Pearson's product-moment correlation
+
+data:  combined_data$genetic_tp_mean_corr and combined_data$assort_mean_corr
+t = 449.44, df = 99998, p-value < 2.2e-16
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.8157852 0.8198899
+sample estimates:
+      cor 
+0.8178479 
+
+[1] "lekking model (supp results)"
+
+	Pearson's product-moment correlation
+
+data:  combined_data$genetic_tp_mean_corr and combined_data$assort_mean_corr
+t = 580.5, df = 99998, p-value < 2.2e-16
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.8767318 0.8795685
+sample estimates:
+      cor 
+0.8781579 
+

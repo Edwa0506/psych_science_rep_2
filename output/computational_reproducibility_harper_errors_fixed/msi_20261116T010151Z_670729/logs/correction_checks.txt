@@ -1,0 +1,10 @@
+PASS: selection zero children produce zero births after correction; positive counts are unchanged.
+PASS: lekking zero children produce zero births after correction; positive counts are unchanged.
+PASS: no-selection fitness ties preserve every draw; untied results and RNG state match.
+PASS: selection fitness ties preserve every draw; untied results and RNG state match.
+PASS: lekking fitness ties preserve every draw; untied results and RNG state match.
+PASS: no-selection control trajectory is identical before and after correction.
+PASS: non-heritable-preferences control trajectory is identical before and after correction.
+PASS: selection corrected trajectory completes and is reproducible.
+PASS: lekking corrected trajectory completes and is reproducible.
+All correction checks passed.

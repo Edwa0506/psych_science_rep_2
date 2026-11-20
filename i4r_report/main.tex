@@ -1,0 +1,902 @@
+% !TEX program = lualatex
+% !BIB program = biber
+% =====================================================================
+%  Reproduction Report -- Psychological Science Phase 2
+%  Institute for Replication (I4R) x Psychological Science
+%
+%  Compile with LuaLaTeX + Biber (TeX Live 2025 or later).
+%  On Overleaf: Menu -> Settings -> Compiler: LuaLaTeX,
+%               TeX Live version: 2025 or newer.
+%  Locally:     latexmk -lualatex main.tex   (see README.md for more)
+%
+%  Blue text is template guidance. Set \showinstructionsfalse below to
+%  hide it (together with the two front pages) once your report is done.
+% =====================================================================
+
+% Tagged, accessible PDF (PDF/UA-2). Must come before \documentclass.
+\DocumentMetadata{
+  lang        = en-US,
+  pdfstandard = ua-2,
+  tagging     = on,
+}
+\documentclass{article}
+
+% ---------------------------------------------------------------------
+%  Packages
+% ---------------------------------------------------------------------
+\usepackage{unicode-math}
+\usepackage[american]{babel}
+\usepackage{csquotes}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{pdflscape}
+\usepackage{siunitx}
+\usepackage[style=apa, backend=biber]{biblatex}
+\addbibresource{references.bib}
+\usepackage{hyperref}
+
+% ---------------------------------------------------------------------
+%  Report metadata (edit these)
+% ---------------------------------------------------------------------
+\newcommand\originaltitle{Assortative Mating Is a Natural Consequence of Heritable Variation in Preferences and Preferred Traits}
+
+\title{A comment on \enquote{\originaltitle}}
+\author{%
+  Tobias Edwards\thanks{Co-corresponding authors: Tobias Edwards and Luca Donghi.}\\
+  {\small Rady Children's Institute for Genomic Medicine}\\
+  {\small \href{mailto:tobiasgedwards99@gmail.com}{tobiasgedwards99@gmail.com}}\\[1em]
+  Luca Donghi\footnotemark[1]\\
+  {\small Department of Economics}\\
+  {\small University of Minnesota, Twin Cities}\\
+  {\small \href{mailto:luca.donghi98@gmail.com}{luca.donghi98@gmail.com}}%
+}
+\date{}
+
+\hypersetup{
+  pdftitle           = {A comment on "\originaltitle"},
+  pdfauthor          = {Tobias Edwards and Luca Donghi},
+  pdfdisplaydoctitle = true,
+  colorlinks         = true,
+  linkcolor          = black,
+  citecolor          = black,
+  urlcolor           = blue,
+}
+
+% ---------------------------------------------------------------------
+%  Template guidance
+% ---------------------------------------------------------------------
+\newif\ifshowinstructions
+\showinstructionsfalse   % Hide template guidance and front pages
+
+% Blue guidance text; its body is discarded when guidance is hidden.
+\NewDocumentEnvironment{instructions}{+b}{%
+  \ifshowinstructions
+    \par\begingroup\color{blue}#1\par\endgroup
+  \fi
+}{}
+
+% Pages that only explain the template; dropped when guidance is hidden.
+\NewDocumentEnvironment{templatepages}{+b}{%
+  \ifshowinstructions #1\clearpage\fi
+}{}
+
+% Lets TeX loosen a line slightly rather than overrun the margin.
+\setlength\emergencystretch{1em}
+
+\newcommand\examplelabel{\noindent\textbf{EXAMPLE:}\space}
+\newcommand\placeholder[1]{[#1]}
+
+% ---------------------------------------------------------------------
+%  Tables
+% ---------------------------------------------------------------------
+% APA: comma as thousands separator from four digits up.
+\sisetup{
+  group-digits         = integer,
+  group-minimum-digits = 4,
+  group-separator      = {,},
+}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand\tablenote[1]{%
+  \par\smallskip\noindent\textit{Note.}\space #1\par}
+\newcommand\yes{x}  % mark used in the checklist tables
+
+% =====================================================================
+\begin{document}
+% =====================================================================
+
+% ---------------------------------------------------------------------
+%  Front pages: general instructions and definitions
+% ---------------------------------------------------------------------
+\begin{templatepages}
+\begin{center}
+  \bfseries Template: Reproduction Report \textendash{} Psychological Science Phase~2
+\end{center}
+
+\section*{General Instructions}
+
+\noindent You are preparing this report as part of a collaboration between the
+Institute for Replication and Psychological Science
+\parencite{hardwicke2023}. To ensure your contribution can be a part of this
+collaboration, you must adhere to the following guidelines:
+
+\begin{enumerate}
+  \item Replicators (you and the coauthors of your report) cannot have been
+    authors of the original article you intend to reproduce. Replicators must
+    immediately inform the I4R team if any of them maintains a relationship
+    with the original authors that constitutes a conflict of interest.
+    Examples of conflict of interest include, but are not limited to: being a
+    colleague, collaborator, current or former student, former thesis
+    supervisor or family member.
+  \item Uphold a professional and constructive tone throughout the
+    reproduction report. If you find differences between your estimates and
+    those of the original author(s), make sure you rule out alternative
+    explanations before you label them as \enquote{mistakes} or
+    \enquote{errors}.
+  \item Include every section heading given in this template. You will find
+    additional specific instructions under each heading written
+    \textcolor{blue}{in blue}, which you must also adhere to. If
+    you have a strong reason to deviate from the template, or any other
+    question related to the report, please contact the I4R team.
+\end{enumerate}
+
+\noindent To be included in the collaboration, your report must be delivered
+and approved by the I4R team by May~1st~2027 at the latest. Replicators must
+adhere to the I4R conflict of interest policy:
+\url{https://zenodo.org/records/21918157}.
+
+\clearpage
+\section*{Definitions}
+
+\noindent There are different ways in which the reproducibility and
+replicability of an article can be characterized. Refer to the definitions
+below when you describe the work conducted in your report:
+
+\begin{itemize}
+  \item \textbf{Computational Reproducibility.} The ability to duplicate the
+    results of an article using the same data and procedures as were used by
+    the original investigator. Computational reproducibility is done using the
+    same computer code (possibly rebuilt from scratch), but can be achieved
+    using a different software package.
+  \item \textbf{Robustness Reproducibility.} Tests to what extent results in
+    original studies are robust to alternative plausible analytical decisions
+    using the same data as in the original studies.
+  \item \textbf{Direct Replicability.} The ability to duplicate the results of
+    an article using new data but the same procedures as were used by the
+    original investigator.
+  \item \textbf{Conceptual Replicability.} The ability to duplicate the results
+    of an article using new data and different procedures as were used by the
+    original investigator.
+\end{itemize}
+
+\noindent For this report, you \textbf{must} conduct a computational
+reproduction. If time allows and you believe it would be of scientific
+interest to do so, you may additionally perform a robustness reproduction or
+direct replication. Report any such additional analysis in a separate section.
+\end{templatepages}
+
+% ---------------------------------------------------------------------
+%  Title and abstract
+% ---------------------------------------------------------------------
+\maketitle
+
+
+\begin{abstract}
+
+\textcite{harper2025} claim that heritable variation in preferences and preferred traits is sufficient to drive assortative mating. Assortative mating is defined as the tendency to choose partners similar to oneself. They evaluated the mechanism using four agent-based models, in which agents with heritable traits and preferences mated and passed these characteristics to their offspring. Over generations, agents with higher values of a trait tended to prefer higher values of that trait in a partner. Partners also became more similar to each other on that trait. Using the authors' scripts, we found the results of all four models to be computationally reproducible.
+
+\end{abstract}
+
+\clearpage
+% ---------------------------------------------------------------------
+\section{Introduction}
+% ---------------------------------------------------------------------
+
+This is a reproducibility report on the study ``Assortative Mating Is a Natural Consequence of Heritable Variation in Preferences and Preferred Traits'' \parencite{harper2025}. The reproduction was performed as part of the second Psychological Science replication project from the Institute for Replication (I4R).
+
+% briefly describe the data sources and method
+The study by \textcite{harper2025} uses four agent-based models, each simulating 300 initial agents over 100 generations. In the no-selection-pressure model, agents have ten heritable traits and heritable preferences for them---the value they prefer in a potential partner for each trait. In each model, the authors varied the number of preferences used in mate choice from one to ten. The traits and preferences are each controlled by 40 unique diploid loci (taking the value of 0, 1, or 2). Agents evaluate potential partners of the opposite sex according to the Euclidean distance between their preferred trait values and each potential partner's actual trait values. Matching occurs through an iterative algorithm \parencite{conroybeam2021}. In the first round, each agent invests resources from a budget across the opposite-sex agents. In the next round, investment occurs again but is partly affected by how much each agent and potential partner invested in one another in prior rounds. Twenty rounds after the initial allocation of investment, agents pair if each receives the other's largest allocation, and agents without a mutual first choice are not paired. Each pair then produces the same number of offspring, with the number chosen to keep the population approximately constant. The offspring randomly inherit one allele from each parent at each locus. % process of inheritance
+
+The other three models each modify this setup. In the selection-pressure model, the traits of the parents affected the number of offspring they had. In the nonheritable-preferences model, preferences were randomly sampled rather than inherited, while traits remained heritable. In the lekking model, only females exhibited mate choice and males mated with any female that chose them.
+
+
+
+ \textcite{harper2025} find that partners' traits become correlated in all but the nonheritable-preferences model. The main claim of \textcite{harper2025} is that ``heritable variation in preferences and preferred traits is sufficient to drive assortative mating'', with assortative mating defined as ``the tendency to choose partners similar to oneself''. We have taken these quotations from the abstract (p.~771).
+
+% Summarize your reproduction
+%% Where you have obtained data/code
+%% Contact with authors
+%% Link to our repository
+%% Indicate whether we were able to evaluate all studies in original article
+% Describe our computational reproducibility in terms of  s and conclusions
+%% Robustness reproduction
+%We examined the reproducibility
+
+We evaluated the study for computational reproducibility: the ability to duplicate the results of an article using the same scripts, data, and procedures. We did not contact the authors.
+
+Our scripts and results can be found at \url{https://github.com/Edwa0506/psych_science_rep_2}. To test computational reproducibility, we obtained the authors' scripts and the simulation output for each model from the paper's Open Science Framework page: \url{https://osf.io/zrv5h/overview}. We evaluated all four models and reproduced the published results, although we found two coding errors that, once fixed, lowered the partner-trait correlations in the selection-pressure and lekking models without changing the main conclusions.
+
+
+\begin{instructions}
+  Briefly describe the main data sources, method (e.g., laboratory experiment,
+  online experiment, simulation, online survey, etc.), time period and
+  population for which the estimates apply. Then describe the main scientific
+  claims (descriptive or causal) and robustness checks if those are relevant
+  for your reproduction. Quote the original part of the article that has the
+  main scientific claims, including page numbers.
+
+  Next, summarize your reproduction and/or replication. Start by stating how
+  you have obtained the data and codes and if the original author(s) answered
+  your request(s) and questions. Include a link to the repository where your
+  code and data can be accessed. Indicate whether you were able to evaluate
+  all studies in the original article. If not, briefly state the reason and
+  list the studies that you did evaluate. Then proceed with a description of
+  your computational reproducibility by describing if you have found coding
+  error(s) and how they affect the main conclusions. If you conduct a
+  robustness reproduction, state your robustness checks and how they affect
+  the main point estimates. For a replication, include a clear description of
+  the new data. Summarize your results precisely:
+  \begin{itemize}
+    \item \enquote{Implementing this robustness increases/decreases the size
+      of the main point estimate and the estimate is no longer statistically
+      significant.}
+    \item \enquote{Implementing this robustness check has no effect on the
+      magnitude or the statistical significance of the main point estimate.}
+  \end{itemize}
+\end{instructions}
+
+% Template example (commented out).
+% \examplelabel
+% Rivera, Okonkwo and Lindqvist (2022), henceforth ROL, investigate whether the
+% way a volunteering task is described changes how willing people are to take it
+% on. Across three studies, adults recruited from an online panel completed 24
+% trials in which they read a short description of a volunteering task, framed
+% either as effortful (\enquote{this task takes sustained concentration}) or as
+% routine (\enquote{this task is straightforward}), and then rated their
+% willingness to volunteer on a 0--100 slider and their anticipated fatigue on a
+% seven-item scale. Framing was manipulated within participants, with 12 trials
+% per condition and block order counterbalanced. Study~1 (N~=~180) is an initial
+% demonstration, Study~2 (N~=~214 after exclusions) is the authors' primary
+% study, and Study~3 (N~=~246) repeats Study~2 with a different set of tasks.
+%
+% ROL tested the effect of effort framing on willingness to volunteer and on
+% anticipated fatigue for adults recruited from an online panel, using a
+% within-participants design analysed with paired comparisons of
+% participant-level means. ROL describe their main results on p.~7 as follows
+% \enquote{Participants were less willing to volunteer for tasks framed as
+% effortful (M~=~41.2, SD~=~18.6) than for the same tasks framed as routine
+% (M~=~53.6, SD~=~17.9), b~=~\num{-12.40}, SE~=~1.80, t(213)~=~\num{-6.89},
+% p~<~.001, d~=~\num{-0.47}. Anticipated fatigue was correspondingly higher under
+% effortful framing (M~=~4.83, SD~=~1.12) than under routine framing (M~=~3.71,
+% SD~=~1.05), b~=~1.12, SE~=~0.14, t(213)~=~8.00, p~<~.001, d~=~0.55.}
+%
+% In the present report prepared as part of a collaboration between the
+% Institute for Replication and Psychological Science \parencite{hardwicke2023},
+% we ask whether ROL's results are computationally reproducible, whether the
+% article follows its preregistrations, whether the main estimates are robust to
+% (1)~modelling the trial-level data directly and (2)~relaxing the
+% attention-check exclusion, and whether Study~2 replicates in new data. We
+% obtained the replication package from \placeholder{LINK} and evaluated all
+% three studies reported in the article's main text. Our own code and data are
+% available at \placeholder{LINK}.
+%
+% In terms of reproducibility, we reproduced ROL's main results for all three
+% studies from the analysis data, and for Studies 2 and~3 from the raw data. We
+% uncovered one minor coding error: the single reverse-keyed item of the
+% anticipated-fatigue scale is averaged with the other six without first being
+% reverse-scored. Correcting it lowers the effect of effort framing on
+% anticipated fatigue in Study~2 from 1.12 to 1.06 scale points but leaves every
+% reported conclusion unchanged.
+%
+% In terms of preregistration, Study~1 was not preregistered and the article
+% does not state this. Study~2 applies an attention-check exclusion in place of
+% the preregistered rule, a change the article does not mention. Study~3 reports
+% a mediation model rather than the preregistered paired comparison as its
+% primary analysis, and describes that model as exploratory.
+%
+% We additionally perform a robustness reproduction. Modelling the data at the
+% trial level leaves the effect on willingness to volunteer essentially
+% unchanged and lowers the effect on anticipated fatigue from 1.06 to 0.98 scale
+% points. Relaxing the attention-check exclusion leaves both estimates
+% statistically significant. In a new sample of 231 adults collected with ROL's
+% materials, both effects replicate in the same direction at roughly four fifths
+% of their original size.
+%
+% ---------------------------------------------------------------------
+\section{Computational Reproducibility}
+% ---------------------------------------------------------------------
+
+% We refer to the correlation between agents' own trait values and their corresponding preferences as the \emph{trait--preference correlation}. We refer to the correlation between partners' values on the same trait as the \emph{partner-trait correlation}.
+
+
+We obtained the replication package from \url{https://osf.io/zrv5h/overview}. There was one R script for each of the four models (no-selection-pressure, selection-pressure, nonheritable-preferences, and lekking). The output of these simulations was also provided, and we consider it to be the analysis data. There was one further script for analyzing the outputs of the simulations. The replication package was complete, containing all the code and data necessary for computational reproduction. Because this was a simulation study, no raw data were provided or required.
+
+The authors' code did not use a seed, so small numerical discrepancies were expected. We made minor changes to the input and output paths in the authors' code and added a seed (15112026) to ensure our reproduction was itself reproducible. We also wrote Bash scripts, which installed missing R packages and submitted the R scripts to be run on a computing cluster at the Minnesota Supercomputing Institute.
+
+% quantify exactly how different the results were
+When we ran the code, we found the results to be computationally reproducible, whether using the analysis data or rerunning the simulations from scratch. Partner-trait correlations and trait--preference correlations increased over the generations (Figures~\ref{fig:reproduction-1}--\ref{fig:reproduction-s4}), except in the nonheritable-preferences model, where they remained close to 0, mirroring the results found by \textcite{harper2025}. Averaging over generations 50--100 in the no-selection-pressure and selection-pressure models, the correlations between traits and preferences in our reproduction ranged from .46 to .95, close to the published correlations of .46 to .95. Likewise, the correlations between partners' traits ranged from .38 to .95, close to the published correlations of .38 to .95 (Table~\ref{tab:reproduction}).
+
+%We refer to the correlation between agents' own trait values and their corresponding preferences as the \emph{trait--preference correlation}. We refer to the correlation between partners' values on the same trait as the \emph{partner-trait correlation}.
+
+Using the authors' supplied simulation outputs, we also reproduced the correlations between the trait-preference correlation and the partner-trait correlation, pooled across simulation runs and generations: .989 in the no-selection-pressure model, .975 in the selection-pressure model, .816 in the nonheritable-preferences model, and .978 in the lekking model. These were equivalent to the published estimates to three decimal places. When rerunning the simulations, the correlation for the nonheritable-preferences model changed from .816 to .818.
+
+Although the paper was reproducible from the authors' scripts, two minor coding errors were noticed in the models where fitness determined the number of offspring (the selection-pressure and lekking models). First, pairs assigned zero offspring actually produced two. Secondly, ties in fitness were handled incorrectly. Each pair's fitness rank determines how many offspring it is assigned. Pairs tied for fitness receive the average of their ranks. For example, two pairs tied for the lowest fitness both receive a rank of 1.5. The script then drops the decimals and gives them both the number of offspring reserved for the first rank.
+
+We fixed the first error and handled the second one by randomly deciding the tie between two pairs of equal fitness. We reran the simulations with these coding errors fixed. The results (Figures~\ref{fig:corrected-selection}--\ref{fig:corrected-lekking}; Table~\ref{tab:reproduction}) were slightly different, with the correlations reported above decreasing to .969 for the selection-pressure model and .878 for the lekking model, respectively. %The results from the other two models were unaffected, since no couples in these models were meant to have no children nor were they assigned a number of children based on their fitness.
+% Coding errors go here
+% We identified two coding errors in the selection and lekking simulations.
+% First, the offspring loop used 1:num_children, which iterates twice when
+% num_children is zero. We replaced it with seq_len(num_children), so pairs
+% assigned zero offspring produce none.
+% Second, tied fitness scores received average ranks, which became fractional
+% indices into the sorted Poisson offspring counts. This duplicated some sampled
+% counts and omitted others. We used random tie-breaking to assign a unique rank
+% to each pair, preserving every sampled count and the fitness ordering.
+% We applied both corrections together in separate copies of the scripts and
+% retained the original model settings. The no-selection and nonheritable
+% control models are substantively unchanged. The effects of these corrections
+% on the results will be reported after the MSI runs finish.
+
+
+%thus the exact figures are ever-so-slightly different. To run the code, we made minimal changes to the paths for output files and input files. We also used a bash file ``computational\_reproducibility'' to install the R packages used in the code and to sequentially run each of the R scripts.
+
+
+%The table below characterizes the computational reproducibility of the paper.
+
+\begin{center}
+	\tagpdfsetup{table/header-rows={1}}
+	\begin{tabular}{@{}l *{3}{C{1.6cm}}@{}}
+		\toprule
+		& \textbf{Fully} & \textbf{Partial} & \textbf{No} \\
+		\midrule
+		Raw data provided               &  Not applicable      & Not applicable & Not applicable \\
+		Cleaning code provided          & \yes   &      &  \\
+		Analysis data provided          & \yes   &      &  \\
+		Analysis code provided          & \yes   &      &  \\
+		Reproducible from raw data      &   Not applicable     & Not applicable & Not applicable \\
+		Reproducible from analysis data & \yes   &      &  \\
+		\bottomrule
+	\end{tabular}
+\end{center}
+
+The table below records the documentation that accompanies the replication package. A clear README document was provided, which gave details on the scripts, how they should be executed, the required packages, and the expected running time of ``multiple days''.
+
+
+\begin{center}
+	\tagpdfsetup{table/header-rows={1}}
+	\begin{tabularx}{\linewidth}{@{}Y *{3}{C{1.8cm}}@{}}
+		\toprule
+		& \textbf{Provided and clear} & \textbf{Provided but unclear}
+		& \textbf{Not provided} \\
+		\midrule
+		README document                                                    & \yes &      &      \\
+		Data dictionary                                                    &  &      &   \yes   \\
+		How to obtain data not present in the replication package
+		(if applicable)                                                  &    Not applicable  &    Not applicable  & Not applicable\\
+		Documentation for primary collected surveys or experimental data
+		(if applicable)                                                  & Not applicable &   Not applicable   &   Not applicable   \\
+		Code execution instructions                                        &   \yes    & &      \\
+		Computational requirements: libraries/packages, running time       &  \yes    &      &  \\
+		\bottomrule
+	\end{tabularx}
+\end{center}
+
+
+\begin{instructions}
+  State how you obtained the authors' replication package and describe the
+  completeness of the replication package in terms of raw data, analysis data,
+  cleaning code and analysis code. Describe which of the following best
+  describes the computational reproducibility (i.e.\ producing the same
+  results using the provided code) of the original authors' article:
+  \begin{itemize}
+    \item \textbf{Not computationally reproducible from (raw/analysis) data:}
+      (Cleaning/analysis) code with (raw/analysis) data fails to run, or
+      produces results that are entirely inconsistent with the article.
+    \item \textbf{Partially computationally reproducible from (raw/analysis)
+      data.} (Cleaning/analysis) code with (raw/analysis) data reproduces some
+      of the outputs presented in the article.
+    \item \textbf{Computationally reproducible from (raw/analysis) data.}
+      (Cleaning/analysis) code with (raw/analysis) data reproduces all or
+      nearly all outputs presented in the article. For instance, differences
+      attributable to rounding are permissible.
+  \end{itemize}
+
+  For each of the components of the replication package listed in the second
+  table of the example below, state whether the information was provided and
+  clear, provided but unclear or not provided.
+
+  State the programming language or software in which the original article
+  implemented its analyses. If you choose to reimplement the analysis in a
+  different language or software, you must also state this.
+
+  Then, describe in detail if you have uncovered coding error(s) and how they
+  affect the main conclusions. In the event that the sign, magnitude or
+  statistical significance is changed for the main estimates or robustness
+  checks, report a table with the new point estimates in this section.
+
+  Fix the coding error(s) prior to conducting the rest of the analysis, but
+  make sure to clearly state and disentangle the effect of the coding error(s)
+  vs the change(s) made to the data and codes/procedures in the following
+  sections.
+\end{instructions}
+
+% Template example (commented out).
+% \examplelabel
+% We used the replication package available at \placeholder{LINK}. It provided
+% the cleaning code, the analysis data and the analysis code for all three
+% studies, and the raw panel export for Studies 2 and~3 only. The Institute for
+% Replication reached out to the authors, who confirmed that the raw export for
+% Study~1 is no longer available. We reproduced all the main results of the
+% article from the analysis data and the results of Studies 2 and~3 from the raw
+% data, so of the three categories above the article is best described as
+% computationally reproducible from analysis data. The table below characterises
+% the package for the article as a whole rather than study by study; where the
+% studies differ, as they do for the raw data, we record the article-level entry
+% as partial and explain the difference in the text.
+%
+% \begin{center}
+%   \tagpdfsetup{table/header-rows={1}}
+%   \begin{tabular}{@{}l *{3}{C{1.6cm}}@{}}
+%     \toprule
+%                                     & \textbf{Fully} & \textbf{Partial} & \textbf{No} \\
+%     \midrule
+%     Raw data provided               &        & \yes &  \\
+%     Cleaning code provided          & \yes   &      &  \\
+%     Analysis data provided          & \yes   &      &  \\
+%     Analysis code provided          & \yes   &      &  \\
+%     Reproducible from raw data      &        & \yes &  \\
+%     Reproducible from analysis data & \yes   &      &  \\
+%     \bottomrule
+%   \end{tabular}
+% \end{center}
+%
+% The second table records the documentation that accompanies the package. The
+% README lists the contents of the package and the codebook defines every
+% variable used in the analyses, but the README does not state the order in
+% which the cleaning and analysis scripts must be run, and the package reports
+% neither the software version used nor the expected running time. The package
+% does not explain how to obtain the raw export for Study~1; we learned that it
+% is no longer available only after the Institute for Replication contacted the
+% authors.
+%
+% \begin{center}
+%   \tagpdfsetup{table/header-rows={1}}
+%   \begin{tabularx}{\linewidth}{@{}Y *{3}{C{1.8cm}}@{}}
+%     \toprule
+%     & \textbf{Provided and clear} & \textbf{Provided but unclear}
+%     & \textbf{Not provided} \\
+%     \midrule
+%     README document                                                    & \yes &      &      \\
+%     Data dictionary                                                    & \yes &      &      \\
+%     How to obtain data not present in the replication package
+%       (if applicable)                                                  &      &      & \yes \\
+%     Documentation for primary collected surveys or experimental data
+%       (if applicable)                                                  & \yes &      &      \\
+%     Code execution instructions                                        &      & \yes &      \\
+%     Computational requirements: libraries/packages, running time       &      &      & \yes \\
+%     \bottomrule
+%   \end{tabularx}
+% \end{center}
+%
+% The authors implemented their analysis using SPSS. We did not have access to
+% that software, so we reimplemented their analysis using the R programming
+% language. We discovered a minor coding error reproducing the article: the
+% anticipated-fatigue scale has seven items, one of which (\enquote{I would feel
+% energised by this task}) is reverse-keyed in the authors' codebook. The
+% scoring script averages it with the other six without first reverse-scoring
+% it, so the scale score is attenuated for every participant in every condition.
+% Our updated version of the authors' code is available at
+% \placeholder{e.g., Zenodo link with DOI}.
+%
+% Table~\ref{tab:reproduction} reports the published estimates alongside our
+% reproduction, before and after correcting the scoring script. (Willingness to
+% volunteer is a single-item measure and is unaffected.) The point estimate for
+% anticipated fatigue falls from 1.12 to 1.06 scale points, and its sign,
+% magnitude and statistical significance are essentially unchanged. All analyses
+% below use the corrected script, so that the effect of the coding error is
+% separated from the effect of the changes we make in Section~\ref{sec:robustness}.
+%
+% ---------------------------------------------------------------------
+\section{Discrepancies Between Preregistration and Article}
+\label{sec:prereg}
+% ---------------------------------------------------------------------
+
+The study was not preregistered, and thus there could be no discrepancy between the preregistration and the article.
+\begin{instructions}
+  For each study in the article, indicate whether it was preregistered by the
+  authors. For each study where a preregistration is available, compare it
+  against the original article and highlight deviations. Particularly, check
+  for the following:
+  \begin{itemize}
+    \item Does the preregistration specify the exact design of the study, the
+      exact data collection and exactly how all analyses and tests will be
+      conducted?
+    \item Does the article follow the preregistered design and data
+      collection?
+    \item Does the article carry out the same analyses and tests that were
+      specified in the preregistration?
+    \item Does the article report all analyses and tests as specified in the
+      preregistration?
+    \item Does the article report additional analyses and tests not specified
+      in the preregistration?
+  \end{itemize}
+
+  For all deviations from the preregistration, state whether the article
+  mentions and explains this deviation. For example, the article may refer to
+  deviations from the preregistration as \enquote{exploratory}.
+\end{instructions}
+
+% Template example (commented out).
+% \examplelabel
+% Study~1 was not preregistered. Studies 2 and~3 were preregistered (see
+% \placeholder{LINK}). We list every deviation we identified in the table below
+% and label each as minor or major; analyses carried out as planned are not
+% listed. Apart from these, Studies 2 and~3 followed their preregistered designs
+% and data collection and reported the preregistered analyses in full.
+%
+% \begin{center}
+%   \tagpdfsetup{table/header-rows={1}}
+%   \begin{tabularx}{\linewidth}{@{}L{3.6cm} Y L{2.6cm}@{}}
+%     \toprule
+%     \textbf{Description} & \textbf{Deviation} & \textbf{Disclosed} \\
+%     \midrule
+%     Study 1 \textendash{} no preregistration available
+%       & The article reports no preregistration for this study.
+%       & N/A \\
+%     \addlinespace
+%     Minor deviation \textendash{} Study 2, participant exclusions
+%       & The preregistration specifies excluding participants who complete
+%         fewer than 20 of the 24 trials. The article instead excludes the 14
+%         participants who failed an attention-check item.
+%       & No \\
+%     \addlinespace
+%     Major deviation \textendash{} Study 3, primary analysis
+%       & The preregistration specifies a paired comparison of participant-level
+%         means as the primary test. The article reports a mediation model with
+%         anticipated fatigue as the mediator.
+%       & Yes (exploratory, p.~10) \\
+%     \bottomrule
+%   \end{tabularx}
+% \end{center}
+%
+% ---------------------------------------------------------------------
+%\section{Robustness Reproduction}
+%\label{sec:robustness}
+% ---------------------------------------------------------------------
+
+%Not included in this report.
+
+\begin{instructions}
+  If time allows and you believe it would be of scientific interest to do so,
+  you may additionally perform a robustness reproduction or direct
+  replication. The information from this section will \textbf{not} be part of
+  the analysis we submit as part of the collaboration with Psychological
+  Science, but it will be shared with the original authors as part of your
+  report.
+
+  Clearly state/describe which type of reproduction/replication you are
+  conducting. See definitions at the beginning of this document. For
+  robustness reproduction, present your robustness checks and how they impact
+  the main point estimates one by one so that it is clear how each
+  modification to the specification/analysis impacts the main conclusions. You
+  may then present combinations of them.
+
+  You must clearly state why you conduct each specific robustness check and/or
+  modify the setting/model. State whether your sensitivity analysis was
+  conceived after examining the author's replication package and whether your
+  robustness analysis or replication was preregistered.
+
+  Do not confuse general critiques of the original research with replication
+  or robustness checks \parencite[see][]{brown2018}. For instance, any critique
+  of the design or methodology (e.g., qualitatively discussing the validity of
+  an exclusion restriction for an instrumental variable) should not be
+  included unless it is to justify the validity of a robustness check (or
+  using new data).
+
+  Report all executed robustness checks, without any selective reporting
+  (cherry-picking), to ensure a comprehensive and hence unbiased
+  representation of the findings. You should provide a direct comparison to
+  the original authors' estimates in the first column of your tables, or
+  reproduce entire tables if the article itself reported a large number of
+  estimates.
+\end{instructions}
+
+% Template example (commented out).
+% \examplelabel
+% We now turn to our robustness reproduction. We run two robustness checks on
+% ROL's own data. First, we re-estimate both effects at the trial level: the
+% article averages a participant's 24 trials into one score per condition, which
+% discards the within-participant variability and does not model the
+% volunteering tasks as a random factor, so we fit a mixed-effects model to the
+% individual trials with by-participant and by-task random intercepts and a
+% by-participant random slope for effort framing. Second, we relax the
+% attention-check exclusion, because Section~\ref{sec:prereg} shows that it
+% departs from the preregistered rule.
+%
+% The decision to conduct these two robustness checks was taken after reading
+% the article and its preregistrations but prior to running the original
+% authors' replication package. We preregistered both checks at
+% \placeholder{LINK}.
+%
+% \subsection{Analytical model}
+%
+% For our analysis, we rely on the same outcome measures and the same
+% within-participants contrast of effortful versus routine framing as the
+% original study, restricting the sample to Study~2 unless stated otherwise.
+% Effort framing is sum-coded (effortful~=~+0.5, routine~=~\num{-0.5}), so its
+% coefficient b is the effortful-minus-routine difference on the outcome scale.
+% The models also include block order and its interaction with effort framing;
+% the tables report the effort framing coefficient only. We use a single
+% significance level of \(\alpha\)~=~.05 throughout and report exact p-values.
+%
+% \subsection{Robustness reproduction}
+%
+% \subsubsection{Modelling the data at the trial level}
+%
+% We first re-estimate both effects at the trial level. An observation is a
+% single trial, and the sample is the 214 participants retained in Study~2, each
+% contributing 24 trials. The results are reported in
+% Table~\ref{tab:robustness} alongside the original estimates. For willingness
+% to volunteer the estimate moves from \num{-12.40} to \num{-11.86} points
+% (p~<~.001), a change we regard as immaterial. For anticipated fatigue it falls
+% from the corrected 1.06 to 0.98 scale points (p~<~.001). Of the total
+% reduction of 0.14 scale points relative to the published 1.12, 0.06 is
+% attributable to the corrected scoring of the reverse-keyed item and 0.08 to
+% the change in the unit of analysis.
+%
+% \subsubsection{Relaxing the attention-check exclusion}
+%
+% We then relax the attention-check exclusion. The preregistration for Study~2
+% specifies excluding participants who complete fewer than 20 of the 24 trials,
+% whereas the article excludes the 14 participants who failed an
+% attention-check item. Applying the preregistered rule retains 222 participants
+% and applying no exclusions retains all 228. As Table~\ref{tab:robustness}
+% shows, the estimate for willingness to volunteer moves to \num{-11.91} and
+% \num{-10.98} respectively, and the estimate for anticipated fatigue to 1.04
+% and 0.97. All four remain statistically significant (p~<~.001), so neither
+% conclusion depends on the exclusion rule.
+%
+% \subsection{Summary}
+%
+% Neither conclusion of the article depends on the analytical choices we varied.
+% The effect of effort framing on willingness to volunteer is stable across the
+% unit of analysis and the exclusion rule. The effect on anticipated fatigue is
+% somewhat smaller once the scoring script is corrected and the data are
+% modelled at the trial level, but remains clearly present. The direct
+% replication recovers both effects at a smaller magnitude, consistent with the
+% original conclusions.
+%
+% ---------------------------------------------------------------------
+\section{Conclusion}
+% ---------------------------------------------------------------------
+
+We found that the study by \textcite{harper2025} was computationally reproducible: using the authors' scripts, we found that partners' traits correlated positively when traits and preferences were heritable. We found some very minor coding errors, which did not alter the conclusion of the study.
+\begin{instructions}
+  State the most important results of your work and what you have learned.
+  You may also describe other empirical exercises that could be conducted by
+  other replicators.
+\end{instructions}
+
+% ---------------------------------------------------------------------
+\section*{Funding disclosures}
+% ---------------------------------------------------------------------
+
+The authors had no financial support for the replication and were not supported by any interested parties. %Tobias Edwards is a postdoctoral fellow at Rady Children's Institute of Genomic Medicine, and is funded by NIH grant XXX. Luca Donghi is a PhD student in the economics department at the University of Minnesota, Twin Cities, and is funded through teaching at the university.
+\begin{instructions}
+  Each replicator must disclose all sources of financial support for their
+  replication. Replicators should identify any interested party that provided
+  financial or in-kind support in the form of consultancy fees, retainers,
+  data access, etc. An interested party is an individual or organization that
+  has a stake in the paper for financial, political or ideological reasons.
+  All replicators should reveal any paid or unpaid positions in organizations
+  whose financial interests or policy positions are relevant to the original
+  paper. If the report is partly or wholly written under contract with an
+  organization, this fact must be disclosed.
+
+  The above information should be disclosed for every author. If there are no
+  funding sources, this must be stated explicitly.
+\end{instructions}
+
+% ---------------------------------------------------------------------
+\section*{Conflict of Interest disclosure}
+% ---------------------------------------------------------------------
+
+The authors have no conflicts of interest.
+\begin{instructions}
+  A replicator has a conflict of interest if one or more of the authors of the
+  paper to be reproduced or replicated is a colleague at the same institution
+  or department, or is a co-author of the replicator on other work. Conflict
+  of interest also exists if the paper is authored by a family member, current
+  or former student, or current or former doctoral thesis supervisor.
+  Potential for conflict may also exist if the paper is authored by a close
+  friend or in the presence of conflict or rivalry.
+
+  In the event of potential conflict of interest, the replicator should
+  explicitly state their relationship to the original authors. Replicators are
+  not allowed to remain anonymous if there is a conflict of interest. If there
+  are no conflicts of interest, this must be stated explicitly.
+\end{instructions}
+
+% ---------------------------------------------------------------------
+\section*{Artificial Intelligence disclosure}
+% ---------------------------------------------------------------------
+
+Agentic AI was used to write our scripts, prepare tables, and proofread and audit the report. The authors used the Claude Code application, ChatGPT, and Google Antigravity. Models used include Fable 5.2, GPT-6 Astra, and Gemini 4 Carbon. The authors have reviewed all AI-generated code and text and take full responsibility for the content of this report.
+\begin{instructions}
+  Replicators must disclose whether generative AI or AI-assisted tools were
+  used in the preparation of this report. If they were, name the tools and
+  describe what each was used for (for example, writing or debugging analysis
+  code, translating code between statistical packages, editing language, or
+  searching the literature). Confirm that the replicators have reviewed all
+  AI-generated output and take full responsibility for the content of the
+  report. AI tools do not meet criteria for authorship and must not be listed
+  as authors. If no such tools were used, state this explicitly.
+\end{instructions}
+
+% ---------------------------------------------------------------------
+%  References
+% ---------------------------------------------------------------------
+% \nocite{brown2018,hardwicke2023,rivera2022} % Template-only references
+\printbibliography
+
+% ---------------------------------------------------------------------
+\clearpage
+\section*{Figures}
+% ---------------------------------------------------------------------
+\begin{instructions}
+  Insert figures here.
+\end{instructions}
+
+% Generated by scripts/review_results.R from the original-code MSI run.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth, alt={Two panels showing increasing trait-preference and partner-trait correlations over 100 generations in the no-selection-pressure model using the original code. Ten curves represent one to ten preferences.}]{figures/reproduction_figure_1.pdf}
+  \caption{Reproduction of Figure 1 from \textcite{harper2025}. Original caption: No-selection-pressure model results. In (a), we show genetic correlations between individuals' traits and corresponding preferences for models varying in how many preferences are used to evaluate mates (ranging from one to ten). In (b), we show partner-trait correlations (i.e., assortative mating) for models varying in how many preferences are used to evaluate mates (ranging from one to ten).}
+  \label{fig:reproduction-1}
+\end{figure}
+
+\clearpage
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth, alt={Two panels showing trait-preference and partner-trait correlations over 100 generations in the selection-pressure model using the original code. Correlations rise initially and then gradually decline; ten curves represent one to ten preferences.}]{figures/reproduction_figure_2.pdf}
+  \caption{Reproduction of Figure 2 from \textcite{harper2025}. Original caption: Selection-pressure model results. In (a), we show genetic correlations between individuals' traits and corresponding preferences for models varying in how many preferences are used to evaluate mates (ranging from one to ten). In (b), we show partner-trait correlations (i.e., assortative mating), for models varying in how many preferences, are used to evaluate mates (ranging from one to ten).}
+  \label{fig:reproduction-2}
+\end{figure}
+
+\clearpage
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth, alt={Trait-preference correlations remain close to zero over 100 generations in the nonheritable-preferences model using the original code, for all ten preference counts.}]{figures/reproduction_figure_S1.pdf}
+  \caption{Reproduction of Figure S1 from \textcite{harper2025}. Original caption: Zero heritability model correlations between individuals' traits and corresponding preferences for models varying in how many preferences are used to evaluate mates (one through to ten).}
+  \label{fig:reproduction-s1}
+\end{figure}
+
+\clearpage
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth, alt={Partner-trait correlations remain close to zero over 100 generations in the nonheritable-preferences model using the original code, for all ten preference counts.}]{figures/reproduction_figure_S2.pdf}
+  \caption{Reproduction of Figure S2 from \textcite{harper2025}. Original caption: Zero heritability model partner trait correlations (i.e. assortative mating) for models varying in how many preferences are used to evaluate mates (one through to ten). \textit{Original note for Figures S1 and S2.} In both figures, the y-axis has been centred around zero to ensure negative values are visible, but the overall y-axis range and scaling remain consistent with graphs in the main manuscript, with a total range of 1.0.}
+  \label{fig:reproduction-s2}
+\end{figure}
+
+\clearpage
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth, alt={Positive trait-preference correlations emerge over 100 generations in the lekking model using the original code. The ten curves correspond to one to ten preferences.}]{figures/reproduction_figure_S3.pdf}
+  \caption{Reproduction of Figure S3 from \textcite{harper2025}. Original caption: Lekking model correlations between individuals' traits and corresponding preferences for models varying in how many preferences are used to evaluate mates (one through to ten).}
+  \label{fig:reproduction-s3}
+\end{figure}
+
+\clearpage
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth, alt={Positive partner-trait correlations emerge over 100 generations in the lekking model using the original code. The ten curves correspond to one to ten preferences.}]{figures/reproduction_figure_S4.pdf}
+  \caption{Reproduction of Figure S4 from \textcite{harper2025}. Original caption: Lekking model partner trait correlations (i.e. assortative mating) for models varying in how many preferences are used to evaluate mates (one through to ten).}
+  \label{fig:reproduction-s4}
+\end{figure}
+
+\clearpage
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth, alt={Two panels show the corrected selection-pressure model. Trait-preference and partner-trait correlations rise early and remain positive. Later correlations are lower when more preferences are used.}]{figures/corrected_selection.pdf}
+  \caption{Selection-pressure model after the coding fixes. Panel (a) shows the genetic correlation between individuals' traits and their corresponding preferences. Panel (b) shows the correlation between partners' traits. Each line is the mean across 100 simulation runs for a given number of preferences. Figure~\ref{fig:reproduction-2} shows the same model before the fixes.}
+  \label{fig:corrected-selection}
+\end{figure}
+
+\clearpage
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth, alt={Two panels show the corrected lekking model. Trait-preference and partner-trait correlations become positive, with the highest late-generation correlations when females use one preference.}]{figures/corrected_lekking.pdf}
+  \caption{Lekking model after the coding fixes. Panel (a) shows the genetic correlation between individuals' traits and their corresponding preferences. Panel (b) shows the correlation between partners' traits. Each line is the mean across 100 simulation runs for a given number of female preferences. Figures~\ref{fig:reproduction-s3} and~\ref{fig:reproduction-s4} show the corresponding results before the fixes.}
+  \label{fig:corrected-lekking}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\clearpage
+\begin{landscape}
+\section*{Tables}
+% ---------------------------------------------------------------------
+\begin{instructions}
+  \textbf{Report p-values whenever possible, using three decimals.}
+
+  \textbf{For any other non-integer quantities, use two decimals.}
+\end{instructions}
+
+\vspace{-1em}
+\begin{table}[!htbp]
+	\centering
+	\caption{The table presents the ranges across one to ten preferences for the mean trait-preference correlations and partner-trait correlations (averaged over generations 50--100) for each of the models used by \textcite{harper2025}. The original published estimates are reported, along with estimates reproduced from their analysis data, from rerunning their simulations, and from rerunning their simulations with coding errors fixed.}
+	\label{tab:reproduction}
+	\input{tables/reproduction_results.tex}
+\end{table}
+\end{landscape}
+
+% Template example (commented out).
+% \examplelabel
+%
+% \begin{table}[htbp]
+%   \caption{Computational reproducibility of the main claims}
+%   \label{tab:reproduction}
+%   \tagpdfsetup{table/header-rows={1}}
+%   \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}} l l
+%       S[table-format=-2.2] S[table-format=1.2]
+%       S[table-format=-1.2] l @{}}
+%     \toprule
+%     \textbf{Outcome} & \textbf{Source} & {\textbf{\textit{b}}} & {\textbf{\textit{SE}}}
+%       & {\textbf{\textit{t}}} & \textbf{\textit{p}} \\
+%     \midrule
+%     Willingness & Reported                  & -12.40 & 1.80 & -6.89 & < .001 \\
+%     Willingness & Reproduced                & -12.40 & 1.80 & -6.89 & < .001 \\
+%     Fatigue     & Reported                  &   1.12 & 0.14 &  8.00 & < .001 \\
+%     Fatigue     & Reproduced (as deposited) &   1.12 & 0.14 &  8.00 & < .001 \\
+%     Fatigue     & Reproduced (corrected)    &   1.06 & 0.13 &  8.15 & < .001 \\
+%     \bottomrule
+%   \end{tabular*}
+%   \tablenote{Study~2 (N~=~214), participant-level analysis as in the original
+%     article. Willingness is willingness to volunteer, rated on a 0--100
+%     slider; fatigue is anticipated fatigue, the mean of seven items on a 1--7
+%     scale. b is the effortful-minus-routine difference on each scale. The
+%     last row rescores the reverse-keyed item in the direction given in the
+%     authors' codebook. Tests are two-sided with \(\alpha\)~=~.05.}
+% \end{table}
+%
+% \begin{table}[htbp]
+%   \caption{Robustness reproduction}
+%   \label{tab:robustness}
+%   \tagpdfsetup{table/header-rows={1}}
+%   \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}} l l
+%       S[table-format=3.0] S[table-format=-2.2] S[table-format=1.2]
+%       S[table-format=-1.2] l @{}}
+%     \toprule
+%     \textbf{Outcome} & \textbf{Analysis} & {\textbf{\textit{N}}} & {\textbf{\textit{b}}}
+%       & {\textbf{\textit{SE}}} & {\textbf{\textit{t}}} & \textbf{\textit{p}} \\
+%     \midrule
+%     Willingness & Original study     & 214 & -12.40 & 1.80 & -6.89 & < .001 \\
+%     Willingness & Trial-level model  & 214 & -11.86 & 1.54 & -7.70 & < .001 \\
+%     Willingness & Preregistered rule & 222 & -11.91 & 1.76 & -6.77 & < .001 \\
+%     Willingness & No exclusions      & 228 & -10.98 & 1.73 & -6.35 & < .001 \\
+%     \addlinespace
+%     Fatigue     & Original study     & 214 &   1.12 & 0.14 &  8.00 & < .001 \\
+%     Fatigue     & Corrected scoring  & 214 &   1.06 & 0.13 &  8.15 & < .001 \\
+%     Fatigue     & Trial-level model  & 214 &   0.98 & 0.11 &  8.91 & < .001 \\
+%     Fatigue     & Preregistered rule & 222 &   1.04 & 0.13 &  8.00 & < .001 \\
+%     Fatigue     & No exclusions      & 228 &   0.97 & 0.13 &  7.46 & < .001 \\
+%     \bottomrule
+%   \end{tabular*}
+%   \tablenote{Willingness is willingness to volunteer, rated on a 0--100
+%     slider; fatigue is anticipated fatigue, the mean of seven items on a 1--7
+%     scale. b is the effortful-minus-routine difference on each scale. N is the
+%     number of participants. Every row except \enquote{Original study} uses the
+%     corrected scoring script. The trial-level rows fit a mixed-effects model
+%     to all 24 trials per participant (\num{5136} observations) with
+%     by-participant and by-task random intercepts and a by-participant random
+%     slope for effort framing; all other rows are at the participant level.
+%     Tests are two-sided with \(\alpha\)~=~.05.}
+% \end{table}
+%
+\end{document}

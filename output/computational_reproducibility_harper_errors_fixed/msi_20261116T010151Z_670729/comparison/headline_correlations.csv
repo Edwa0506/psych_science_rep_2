@@ -1,0 +1,9 @@
+"source","model","r","rows"
+"errors_fixed","lekking",0.878157868112422,100000
+"errors_fixed","no_selection",0.989002874094934,100000
+"errors_fixed","nonheritable",0.817847919283343,100000
+"errors_fixed","selection",0.968513455422104,100000
+"reference","lekking",0.97818713916828,100000
+"reference","no_selection",0.988989421567659,100000
+"reference","nonheritable",0.816405472106954,100000
+"reference","selection",0.975029154965714,100000

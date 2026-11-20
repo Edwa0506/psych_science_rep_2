@@ -1,0 +1,48 @@
+Harper original versus errors-fixed comparison
+Reference data: /projects/standard/leej5/edwa0506/psych_science_rep_2/output/computational_reproducibility_harper_errors_fixed/msi_20261116T010151Z_670729/reference_data
+Corrected data: /projects/standard/leej5/edwa0506/psych_science_rep_2/output/computational_reproducibility_harper_errors_fixed/msi_20261116T010151Z_670729/regenerated_data
+Differences are corrected minus reference. Both coding fixes are applied together.
+The headline correlations retain the authors' pooling across settings and generations.
+Late-generation averages cover generations 50-100 inclusive.
+MCSEs use independent simulation repetitions after averaging within each trajectory.
+Trait and preference means average all ten traits/preferences; these are not within-population variances.
+Comparisons with deposited results include stochastic variation from different simulation seeds.
+Even with matching starting seeds, corrected and original trajectories can diverge after births or ties differ.
+A difference in rounded headline correlations alone does not establish a substantive effect.
+
+# A tibble: 8 × 4
+  source       model            r   rows
+  <chr>        <chr>        <dbl>  <int>
+1 errors_fixed lekking      0.878 100000
+2 errors_fixed no_selection 0.989 100000
+3 errors_fixed nonheritable 0.818 100000
+4 errors_fixed selection    0.969 100000
+5 reference    lekking      0.978 100000
+6 reference    no_selection 0.989 100000
+7 reference    nonheritable 0.816 100000
+8 reference    selection    0.975 100000
+
+Largest absolute late-generation difference across preference counts:
+# A tibble: 20 × 3
+   model        outcome         max_abs_difference
+   <chr>        <chr>                        <dbl>
+ 1 lekking      individual_r               0.279  
+ 2 lekking      mean_preference            2.28   
+ 3 lekking      mean_trait                 5.58   
+ 4 lekking      partner_r                  0.294  
+ 5 lekking      population                87.1    
+ 6 no_selection individual_r               0.00153
+ 7 no_selection mean_preference            0.0691 
+ 8 no_selection mean_trait                 0.0844 
+ 9 no_selection partner_r                  0.00162
+10 no_selection population                 0.898  
+11 nonheritable individual_r               0.00222
+12 nonheritable mean_preference            0.00298
+13 nonheritable mean_trait                 0.0525 
+14 nonheritable partner_r                  0.00191
+15 nonheritable population                 0.697  
+16 selection    individual_r               0.0991 
+17 selection    mean_preference            7.80   
+18 selection    mean_trait                 1.46   
+19 selection    partner_r                  0.0951 
+20 selection    population                27.2    

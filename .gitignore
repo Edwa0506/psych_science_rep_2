@@ -1,0 +1,40 @@
+# macOS and local editor files
+.DS_Store
+._*
+*~
+*.swp
+
+# Local tools, R sessions, and temporary work
+.tabula/
+.Rhistory
+.RData
+.Ruserdata
+/tmp/
+
+# Dropped independent recreation outputs and working audit
+/recreate_reproducibility/
+/output/harper_audit_2026-11-15/
+
+# Local environment settings and credentials
+.env
+.env.*
+!.env.example
+
+# LaTeX build intermediates (keep the report PDF)
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*-luamml-mathml.html
+
+# Generated computational reproduction runs and MSI R packages
+/output/computational_reproducibility/
+/output/computational_reproducibility_harper_errors_fixed/
+/.R-library/

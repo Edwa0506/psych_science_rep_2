@@ -1,0 +1,13 @@
+source,model,rows,unique_rows,repetitions,valid_generations,valid_preferences,all_finite,valid_correlations,positive_population
+corrected_msi,lekking,100000,100000,100,TRUE,TRUE,TRUE,TRUE,TRUE
+corrected_msi,no_selection,100000,100000,100,TRUE,TRUE,TRUE,TRUE,TRUE
+corrected_msi,nonheritable,100000,100000,100,TRUE,TRUE,TRUE,TRUE,TRUE
+corrected_msi,selection,100000,100000,100,TRUE,TRUE,TRUE,TRUE,TRUE
+deposited,lekking,100000,100000,100,TRUE,TRUE,TRUE,TRUE,TRUE
+deposited,no_selection,100000,100000,100,TRUE,TRUE,TRUE,TRUE,TRUE
+deposited,nonheritable,100000,100000,100,TRUE,TRUE,TRUE,TRUE,TRUE
+deposited,selection,100000,100000,100,TRUE,TRUE,TRUE,TRUE,TRUE
+original_msi,lekking,100000,100000,100,TRUE,TRUE,TRUE,TRUE,TRUE
+original_msi,no_selection,100000,100000,100,TRUE,TRUE,TRUE,TRUE,TRUE
+original_msi,nonheritable,100000,100000,100,TRUE,TRUE,TRUE,TRUE,TRUE
+original_msi,selection,100000,100000,100,TRUE,TRUE,TRUE,TRUE,TRUE
