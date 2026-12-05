@@ -10,6 +10,11 @@ Authors: Tobias Edwards and Luca Donghi.
 The simulations were run on the supercomputing cluster of the Minnesota
 Supercomputing Institute (MSI).
 
+Kaitlyn T. Harper and Brendan P. Zietsch's [article](https://doi.org/10.1177/09567976251365900)
+and [original replication materials](https://doi.org/10.17605/OSF.IO/X7WG3)
+are shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The copies in `harper_2025/` are unmodified. Our changes to the scripts are described below.
+
 ## Contents
 
 | Folder | What it holds |
